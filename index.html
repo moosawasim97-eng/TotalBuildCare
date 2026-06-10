@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Total Build Care | Lee Edward's — Preston, North West</title>
+<meta name="description" content="Lee Edward's Total Build Care — every trade covered across the North West. Roofing, drain jetting, brickwork, plumbing, electrical, drone inspections. 30+ years experience. Free quotes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1220;
+  --navy2: #111827;
+  --navy3: #1C2B3A;
+  --steel: #2A3F55;
+  --amber: #F59E0B;
+  --amber2: #D97706;
+  --orange: #EA580C;
+  --white: #F8FAFC;
+  --offwhite: #E2E8F0;
+  --muted: #94A3B8;
+  --light: #CBD5E1;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4rem; height: 68px;
+  transition: background 0.35s, border-color 0.35s;
+  border-bottom: 1px solid transparent;
+}
+nav.scrolled {
+  background: rgba(11,18,32,0.97);
+  backdrop-filter: blur(16px);
+  border-color: rgba(245,158,11,0.2);
+}
+
+/* SVG LOGO */
+.nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.logo-svg { width: 44px; height: 44px; }
+.logo-text { display: flex; flex-direction: column; line-height: 1; }
+.logo-text-top {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.6rem; font-weight: 600;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--amber);
+}
+.logo-text-main {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.15rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--white); line-height: 1.1;
+}
+.logo-text-main span { color: var(--amber); }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--light); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--amber); }
+
+.nav-cta {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--amber); color: var(--navy);
+  padding: 0.6rem 1.5rem; text-decoration: none;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--amber2); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center;
+  overflow: hidden;
+  padding-top: 68px;
+}
+
+/* diagonal grid background */
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(135deg, var(--navy) 0%, var(--navy2) 40%, var(--navy3) 100%);
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(245,158,11,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,158,11,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  right: -200px; top: -200px;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
+}
+
+.hero-inner {
+  position: relative; z-index: 10;
+  max-width: 1300px; margin: 0 auto;
+  padding: 6rem 4rem;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 0.8rem;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-eyebrow-bar { width: 32px; height: 3px; background: var(--amber); }
+.hero-eyebrow-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--amber);
+}
+
+.hero-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(3.5rem, 6vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  animation: fadeUp 0.8s 0.1s ease both;
+  margin-bottom: 1.5rem;
+}
+.hero-title .line-accent { color: var(--amber); display: block; }
+.hero-title .line-outline {
+  -webkit-text-stroke: 2px rgba(255,255,255,0.3);
+  color: transparent; display: block;
+}
+
+.hero-sub {
+  font-size: 1rem; font-weight: 300; line-height: 1.8;
+  color: var(--light); max-width: 440px;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.btn-primary {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--amber); color: var(--navy);
+  padding: 0.9rem 2.2rem; text-decoration: none;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-primary:hover { background: var(--orange); transform: translateY(-2px); }
+
+.btn-secondary {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--white); border: 1px solid rgba(255,255,255,0.2);
+  padding: 0.9rem 2.2rem; text-decoration: none;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--amber); color: var(--amber); }
+
+/* hero right stats */
+.hero-right { animation: fadeUp 0.8s 0.25s ease both; }
+.hero-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px; background: rgba(245,158,11,0.1);
+  border: 1px solid rgba(245,158,11,0.15);
+}
+.hero-stat {
+  background: rgba(11,18,32,0.8);
+  padding: 2rem 1.8rem;
+  position: relative; overflow: hidden;
+}
+.hero-stat::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: var(--amber);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s;
+}
+.hero-stat:hover::before { transform: scaleX(1); }
+.stat-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 2.8rem; font-weight: 700;
+  color: var(--amber); line-height: 1;
+  display: block;
+}
+.stat-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); display: block; margin-top: 0.3rem;
+}
+.hero-badge {
+  background: rgba(245,158,11,0.1);
+  border: 1px solid rgba(245,158,11,0.2);
+  padding: 1.2rem 1.8rem;
+  display: flex; align-items: center; gap: 1rem;
+  margin-top: 2px;
+}
+.badge-stars { color: var(--amber); font-size: 1rem; letter-spacing: 2px; }
+.badge-text { font-size: 0.82rem; font-weight: 300; color: var(--light); }
+.badge-text strong { color: var(--white); font-weight: 600; }
+
+/* ── TICKER ── */
+.ticker-wrap {
+  background: var(--amber);
+  padding: 0.7rem 0; overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner { display: inline-flex; animation: ticker 35s linear infinite; }
+.ticker-item {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--navy); padding: 0 2rem;
+}
+.ticker-sep { color: var(--navy2); opacity: 0.4; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── SECTIONS ── */
+section { padding: 7rem 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+
+.section-eyebrow {
+  display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem;
+}
+.section-eyebrow-bar { width: 24px; height: 3px; background: var(--amber); }
+.section-eyebrow-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--amber);
+}
+
+h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 700; text-transform: uppercase;
+  line-height: 1.0; letter-spacing: 0.03em;
+  color: var(--white);
+}
+h2 span { color: var(--amber); }
+
+/* ── SERVICES ── */
+.services-section { background: var(--navy2); }
+
+.services-header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: end; margin-bottom: 4rem;
+}
+.services-desc {
+  font-size: 0.95rem; font-weight: 300;
+  line-height: 1.85; color: var(--light);
+}
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px; background: rgba(245,158,11,0.08);
+}
+
+.service-card {
+  background: var(--navy);
+  padding: 2.5rem 2rem;
+  position: relative; overflow: hidden;
+  cursor: default; transition: background 0.3s;
+}
+.service-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--amber), var(--orange));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s;
+}
+.service-card:hover { background: var(--navy3); }
+.service-card:hover::after { transform: scaleX(1); }
+
+.service-icon {
+  width: 48px; height: 48px; margin-bottom: 1.5rem;
+  background: rgba(245,158,11,0.1);
+  border: 1px solid rgba(245,158,11,0.2);
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  transition: all 0.3s;
+}
+.service-card:hover .service-icon {
+  background: rgba(245,158,11,0.2);
+  border-color: var(--amber);
+}
+.service-icon svg { width: 22px; height: 22px; stroke: var(--amber); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.service-num {
+  position: absolute; top: 1.2rem; right: 1.5rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: 3.5rem; font-weight: 700;
+  color: rgba(255,255,255,0.04);
+  line-height: 1; user-select: none;
+  transition: color 0.3s;
+}
+.service-card:hover .service-num { color: rgba(245,158,11,0.06); }
+
+.service-card h3 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.15rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--white); margin-bottom: 0.7rem;
+  transition: color 0.3s;
+}
+.service-card:hover h3 { color: var(--amber); }
+.service-card p { font-size: 0.85rem; font-weight: 300; line-height: 1.7; color: var(--muted); }
+
+/* ── ABOUT / EXPERIENCE STRIP ── */
+.about-section { background: var(--navy); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+
+.about-left { position: relative; }
+.about-img-main {
+  width: 100%; aspect-ratio: 4/5;
+  object-fit: cover; filter: saturate(0.7) brightness(0.85);
+  display: block;
+}
+.about-badge-box {
+  position: absolute; bottom: -2rem; right: -2rem;
+  background: var(--amber);
+  padding: 2rem 2.5rem; text-align: center;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+}
+.about-badge-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 3.5rem; font-weight: 700;
+  color: var(--navy); line-height: 1; display: block;
+}
+.about-badge-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--navy2); display: block; margin-top: 0.2rem;
+}
+
+.about-content { padding-bottom: 2rem; }
+.about-content h2 { margin-bottom: 1.5rem; }
+.about-body {
+  font-size: 0.95rem; font-weight: 300;
+  line-height: 1.85; color: var(--light); margin-bottom: 1.5rem;
+}
+
+.about-list {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.6rem; margin: 2rem 0;
+}
+.about-list-item {
+  display: flex; align-items: center; gap: 0.7rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--light);
+}
+.about-list-item::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--amber); flex-shrink: 0;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+/* ── DRONE SECTION ── */
+.drone-section {
+  background: linear-gradient(135deg, var(--navy3) 0%, var(--navy2) 100%);
+  position: relative; overflow: hidden;
+}
+.drone-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(245,158,11,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,158,11,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.drone-inner {
+  position: relative;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.drone-content h2 { margin-bottom: 1.2rem; }
+.drone-body { font-size: 0.95rem; font-weight: 300; line-height: 1.85; color: var(--light); margin-bottom: 2rem; }
+.drone-perks { display: flex; flex-direction: column; gap: 0.8rem; }
+.drone-perk {
+  display: flex; align-items: center; gap: 1rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--light);
+}
+.perk-check {
+  width: 22px; height: 22px; flex-shrink: 0;
+  background: rgba(245,158,11,0.15);
+  border: 1px solid rgba(245,158,11,0.3);
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  color: var(--amber); font-size: 0.65rem;
+}
+
+.drone-visual {
+  background: rgba(245,158,11,0.05);
+  border: 1px solid rgba(245,158,11,0.12);
+  padding: 3rem;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.drone-feature {
+  background: rgba(11,18,32,0.6);
+  padding: 1.5rem;
+  display: flex; align-items: center; gap: 1.2rem;
+  transition: background 0.25s;
+}
+.drone-feature:hover { background: rgba(11,18,32,0.9); }
+.drone-feature-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: rgba(245,158,11,0.1);
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(5px 0%, 100% 0%, calc(100% - 5px) 100%, 0% 100%);
+}
+.drone-feature-icon svg { width: 18px; height: 18px; stroke: var(--amber); fill: none; stroke-width: 1.5; }
+.drone-feature-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--white); display: block;
+}
+.drone-feature-sub { font-size: 0.78rem; font-weight: 300; color: var(--muted); }
+
+/* ── QUOTE SECTION ── */
+.quote-section { background: var(--navy); position: relative; overflow: hidden; }
+.quote-section::before {
+  content: 'FREE QUOTE';
+  position: absolute;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16vw; font-weight: 700;
+  color: rgba(255,255,255,0.02);
+  white-space: nowrap;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none; user-select: none;
+  letter-spacing: 0.05em;
+}
+.quote-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: start; position: relative;
+}
+.quote-left h2 { margin-bottom: 1.2rem; }
+.quote-left p { font-size: 0.95rem; font-weight: 300; line-height: 1.85; color: var(--light); margin-bottom: 2rem; }
+.quote-perks { display: flex; flex-direction: column; gap: 0.8rem; }
+.quote-perk {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.88rem; font-weight: 300; color: var(--light);
+}
+.quote-perk::before {
+  content: '▶';
+  color: var(--amber); font-size: 0.5rem; flex-shrink: 0;
+}
+
+/* FORM */
+.quote-form {
+  background: var(--navy2);
+  border: 1px solid rgba(245,158,11,0.15);
+  padding: 2.5rem;
+}
+.quote-form-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.4rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--white); margin-bottom: 0.4rem;
+  display: flex; align-items: center; gap: 0.7rem;
+}
+.quote-form-title span { color: var(--amber); }
+.quote-form-sub { font-size: 0.78rem; font-weight: 300; color: var(--muted); margin-bottom: 2rem; }
+
+.form-label {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.4rem;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.88rem; font-weight: 300;
+  padding: 0.8rem 1rem; outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  border-radius: 0; appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--amber);
+  background: rgba(245,158,11,0.04);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.25); }
+.form-textarea { resize: vertical; min-height: 90px; }
+.form-field { margin-bottom: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-select option { background: var(--navy2); color: var(--white); }
+
+.btn-submit {
+  width: 100%; margin-top: 1.2rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+  background: var(--amber); color: var(--navy);
+  border: none; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 1rem 2rem;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  transition: all 0.2s;
+}
+.btn-submit:hover { background: var(--orange); transform: translateY(-2px); }
+
+/* ── HOURS / CONTACT ── */
+.contact-section { background: var(--navy2); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; background: rgba(245,158,11,0.08); }
+.contact-panel {
+  background: var(--navy);
+  padding: 2.5rem;
+}
+.contact-panel-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--amber); margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(245,158,11,0.2);
+}
+.contact-row {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.contact-row:last-child { border-bottom: none; }
+.contact-icon-wrap {
+  width: 32px; height: 32px; flex-shrink: 0;
+  background: rgba(245,158,11,0.08);
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+}
+.contact-icon-wrap svg { width: 14px; height: 14px; stroke: var(--amber); fill: none; stroke-width: 1.5; }
+.contact-label { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: block; }
+.contact-value { font-size: 0.88rem; font-weight: 300; color: var(--white); text-decoration: none; display: block; }
+.contact-value:hover { color: var(--amber); }
+
+.hours-row { display: flex; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.85rem; }
+.hours-row:last-child { border-bottom: none; }
+.hours-day { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.hours-time { font-weight: 300; color: var(--light); }
+
+.call-cta {
+  display: block; text-align: center;
+  background: var(--amber); color: var(--navy);
+  padding: 1.1rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.4rem; font-weight: 700;
+  letter-spacing: 0.05em; text-decoration: none;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  margin-top: 1.5rem; transition: background 0.2s;
+}
+.call-cta:hover { background: var(--orange); }
+.call-cta-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--navy2); display: block; margin-bottom: 0.1rem; }
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: var(--amber);
+  padding: 4.5rem 0;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(11,18,32,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11,18,32,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.cta-banner h2 { color: var(--navy); margin-bottom: 0.8rem; position: relative; }
+.cta-banner p { font-size: 1rem; font-weight: 400; color: var(--navy2); margin-bottom: 2rem; position: relative; }
+.btn-dark {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  background: var(--navy); color: var(--amber);
+  padding: 0.9rem 2.5rem; text-decoration: none;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  transition: all 0.2s; position: relative;
+}
+.btn-dark:hover { background: var(--navy3); transform: translateY(-2px); }
+
+/* ── FOOTER ── */
+footer {
+  background: #070C14;
+  padding: 3.5rem 0 2rem;
+  border-top: 1px solid rgba(245,158,11,0.15);
+}
+.footer-inner {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.footer-brand-desc { font-size: 0.85rem; font-weight: 300; line-height: 1.7; color: var(--muted); max-width: 280px; margin-top: 0.8rem; }
+.footer-col-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 1.2rem;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 0.5rem; }
+.footer-links a { font-size: 0.85rem; font-weight: 300; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--amber); }
+.footer-bottom { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 300; color: rgba(255,255,255,0.2); }
+
+
+  50% { box-shadow: 0 8px 50px rgba(245,158,11,0.7); }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .container { padding: 0 1.5rem; }
+  section { padding: 5rem 0; }
+  .hero-inner { grid-template-columns: 1fr; padding: 4rem 1.5rem; }
+  .hero-right { display: none; }
+  .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-left { display: none; }
+  .drone-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .quote-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <svg class="logo-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- House shape -->
+      <path d="M6 20L22 6L38 20V38H28V28H16V38H6V20Z" fill="#1C2B3A" stroke="#F59E0B" stroke-width="1.5"/>
+      <!-- Roof accent -->
+      <path d="M22 6L38 20" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+      <path d="M6 20L22 6" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+      <!-- Window -->
+      <rect x="17" y="12" width="10" height="8" rx="0.5" fill="#F59E0B" opacity="0.8"/>
+      <line x1="22" y1="12" x2="22" y2="20" stroke="#1C2B3A" stroke-width="1"/>
+      <line x1="17" y1="16" x2="27" y2="16" stroke="#1C2B3A" stroke-width="1"/>
+      <!-- Chimney -->
+      <rect x="28" y="8" width="4" height="8" fill="#F59E0B"/>
+      <!-- Base line -->
+      <line x1="4" y1="38" x2="40" y2="38" stroke="#F59E0B" stroke-width="1.5" opacity="0.5"/>
+      <!-- Tools symbol -->
+      <circle cx="11" cy="33" r="2.5" fill="#F59E0B" opacity="0.7"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-text-top">Lee Edward's</span>
+      <span class="logo-text-main">Total<span>Build</span>Care</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#drone">Drone</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#quote" class="nav-cta">Free Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-bar"></div>
+        <span class="hero-eyebrow-text">Preston · Lancashire · North West</span>
+      </div>
+      <h1 class="hero-title">
+        Every<br>
+        <span class="line-accent">Trade.</span>
+        <span class="line-outline">Covered.</span>
+      </h1>
+      <p class="hero-sub">Lee Edward's Total Build Care handles every aspect of your property — from the footings to the rooftop. One number, every trade, 30+ years of experience across the North West.</p>
+      <div class="hero-actions">
+        <a href="tel:+447870720918" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          Call Now
+        </a>
+        <a href="#quote" class="btn-secondary">Free Quote</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-num">30+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num">5.0</span>
+          <span class="stat-label">Google Rating</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Fully Insured</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num">NW</span>
+          <span class="stat-label">Coverage Area</span>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div>
+          <div class="badge-stars">★★★★★</div>
+          <div class="badge-text"><strong>Google Verified</strong> — 5.0 rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">Roofing <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Brickwork <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Plumbing <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Electrical <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Drain Jetting <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Surface Cleaning <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Drone Inspections <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Building Maintenance <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Free Quotes <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Roofing <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Brickwork <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Plumbing <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Electrical <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Drain Jetting <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Surface Cleaning <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Drone Inspections <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Building Maintenance <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Free Quotes <span class="ticker-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <div>
+        <div class="section-eyebrow"><div class="section-eyebrow-bar"></div><span class="section-eyebrow-text">What We Do</span></div>
+        <h2>Every Trade <span>In One</span> Call</h2>
+      </div>
+      <p class="services-desc">No need to find a roofer, then a plumber, then an electrician. Total Build Care covers every trade under one roof. One number, one team, one standard of quality — across the whole North West.</p>
+    </div>
+    <div class="services-grid reveal">
+
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Roofing</h3>
+        <p>All roofing work undertaken — repairs, replacements, re-slating, guttering and more. Reliable, professional, free estimates.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="1"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Building Maintenance</h3>
+        <p>Full building maintenance across the North West. From minor repairs to major refurbishments — we've got every property covered.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Brickwork</h3>
+        <p>Pointing, repointing, extensions, new builds and structural repairs. Skilled brickwork completed to the highest standard.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">04</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v6m0 4v10M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6m4 0h10M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24"/></svg>
+        </div>
+        <h3>Plumbing & Electrical</h3>
+        <p>Full plumbing and electrical services for residential and commercial properties. Safe, certified and completed to code.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">05</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10z"/><path d="M4.93 4.93l14.14 14.14"/></svg>
+        </div>
+        <h3>Drain Jetting</h3>
+        <p>High pressure drain jetting, ducting jetting, chamber clean outs and all blockages cleared. Fast response across the North West.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">06</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Surface & Driveway Cleaning</h3>
+        <p>Professional surface cleaning and driveway restoration. Power washing, patio and pavement cleaning to a showroom finish.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <img class="about-img-main"
+          src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=85&auto=format&fit=crop"
+          alt="Builder at work">
+        <div class="about-badge-box">
+          <span class="about-badge-num">30+</span>
+          <span class="about-badge-label">Years in the game</span>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <div class="section-eyebrow"><div class="section-eyebrow-bar"></div><span class="section-eyebrow-text">About Us</span></div>
+        <h2>Lee Edward's <span>Total</span> Build Care</h2>
+        <p class="about-body">With over 30 years in the building game, Lee Edward's Total Build Care has built a reputation across Preston and the North West for quality, reliability and getting the job done right — first time.</p>
+        <p class="about-body">Whether it's a roof repair, blocked drain, new bathroom or a full commercial contract — our team covers every trade. We are fully insured, and every job comes with a free, no-obligation quote.</p>
+        <div class="about-list">
+          <div class="about-list-item">Fully Insured</div>
+          <div class="about-list-item">Free Quotes</div>
+          <div class="about-list-item">All Trades Covered</div>
+          <div class="about-list-item">30+ Years Experience</div>
+          <div class="about-list-item">North West Coverage</div>
+          <div class="about-list-item">5★ Google Rated</div>
+          <div class="about-list-item">Licensed Drone Pilot</div>
+          <div class="about-list-item">Commercial & Residential</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRONE SECTION -->
+<section class="drone-section" id="drone">
+  <div class="container">
+    <div class="drone-inner reveal">
+      <div class="drone-content">
+        <div class="section-eyebrow"><div class="section-eyebrow-bar"></div><span class="section-eyebrow-text">Specialist Service</span></div>
+        <h2>Drone <span>Technology</span></h2>
+        <p class="drone-body">Hard to reach places? High rise inspections? No ladders required. Lee Edward's Total Build Care operates licensed drone technology for inspections, surveys and assessments — faster, safer and more accurate than traditional methods.</p>
+        <div class="drone-perks">
+          <div class="drone-perk"><div class="perk-check">✓</div>Licensed Drone Pilot (CAA approved)</div>
+          <div class="drone-perk"><div class="perk-check">✓</div>Fully Insured Operations</div>
+          <div class="drone-perk"><div class="perk-check">✓</div>High Rise & Commercial Inspections</div>
+          <div class="drone-perk"><div class="perk-check">✓</div>Roof Surveys Without Scaffolding</div>
+          <div class="drone-perk"><div class="perk-check">✓</div>Detailed Reports & Photography</div>
+        </div>
+      </div>
+      <div class="drone-visual">
+        <div class="drone-feature">
+          <div class="drone-feature-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M2 12h4M18 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <div>
+            <span class="drone-feature-title">High Rise Inspections</span>
+            <span class="drone-feature-sub">Commercial & residential buildings</span>
+          </div>
+        </div>
+        <div class="drone-feature">
+          <div class="drone-feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/></svg>
+          </div>
+          <div>
+            <span class="drone-feature-title">Roof Surveys</span>
+            <span class="drone-feature-sub">No scaffolding required</span>
+          </div>
+        </div>
+        <div class="drone-feature">
+          <div class="drone-feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </div>
+          <div>
+            <span class="drone-feature-title">HD Photography</span>
+            <span class="drone-feature-sub">Full visual reports included</span>
+          </div>
+        </div>
+        <div class="drone-feature">
+          <div class="drone-feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <span class="drone-feature-title">Fully Insured & Licensed</span>
+            <span class="drone-feature-sub">CAA approved operations</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE SECTION -->
+<section class="quote-section" id="quote">
+  <div class="container">
+    <div class="quote-inner">
+      <div class="quote-left reveal">
+        <div class="section-eyebrow"><div class="section-eyebrow-bar"></div><span class="section-eyebrow-text">Get In Touch</span></div>
+        <h2>Get Your <span>Free</span> Quote Today</h2>
+        <p>Tell us what you need and we'll come back to you fast. No obligation, no call-out charge. Just honest pricing from a team you can trust.</p>
+        <div class="quote-perks">
+          <div class="quote-perk">100% free, no obligation quote</div>
+          <div class="quote-perk">Covering all of the North West</div>
+          <div class="quote-perk">Fully insured for all works</div>
+          <div class="quote-perk">Every trade covered — one call</div>
+          <div class="quote-perk">30+ years of trusted expertise</div>
+        </div>
+      </div>
+      <div class="quote-form reveal">
+        <h3 class="quote-form-title">Request a <span>Quote</span></h3>
+        <p class="quote-form-sub">Fill in the details and Lee will get back to you promptly</p>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="First name">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-input" placeholder="+44...">
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Service Required</label>
+          <select class="form-select" id="service-select">
+            <option value="" disabled selected>Select a service...</option>
+            <option>Roofing</option>
+            <option>Building Maintenance</option>
+            <option>Brickwork</option>
+            <option>Plumbing</option>
+            <option>Electrical</option>
+            <option>Drain Jetting</option>
+            <option>Surface / Driveway Cleaning</option>
+            <option>Drone Inspection</option>
+            <option>Multiple Services</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Job Details</label>
+          <textarea class="form-textarea" placeholder="Brief description of the work needed..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="sendWhatsApp()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Send via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:3.5rem;" class="reveal">
+      <div class="section-eyebrow" style="justify-content:center;"><div class="section-eyebrow-bar"></div><span class="section-eyebrow-text">Contact Us</span></div>
+      <h2>Get In <span>Touch</span></h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-panel">
+        <div class="contact-panel-title">Contact Details</div>
+        <div class="contact-row">
+          <div class="contact-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.14 2.18 2 2 0 012.13 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14z"/></svg></div>
+          <div>
+            <span class="contact-label">Phone</span>
+            <a href="tel:+447870720918" class="contact-value">07870 720918</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon-wrap"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <span class="contact-label">Email</span>
+            <a href="mailto:leeedwardsbuilder@hotmail.co.uk" class="contact-value">leeedwardsbuilder@hotmail.co.uk</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon-wrap"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+          <div>
+            <span class="contact-label">Facebook</span>
+            <a href="https://www.facebook.com/Totalbuilcare/" target="_blank" class="contact-value">Total Build Care</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon-wrap"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <span class="contact-label">Coverage</span>
+            <span class="contact-value">Preston & the North West</span>
+          </div>
+        </div>
+        <a href="tel:+447870720918" class="call-cta">
+          <span class="call-cta-label">Call Lee Direct</span>
+          07870 720918
+        </a>
+      </div>
+      <div class="contact-panel">
+        <div class="contact-panel-title">Opening Hours</div>
+        <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">8:00am – 6:00pm</span></div>
+        <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">8:00am – 6:00pm</span></div>
+        <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">8:00am – 6:00pm</span></div>
+        <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">8:00am – 6:00pm</span></div>
+        <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">8:00am – 6:00pm</span></div>
+        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">10:00am – 4:00pm</span></div>
+        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">10:00am – 4:00pm</span></div>
+      </div>
+      <div class="contact-panel">
+        <div class="contact-panel-title">Why Choose Us</div>
+        <div class="about-list" style="margin:0; grid-template-columns:1fr;">
+          <div class="about-list-item" style="padding:0.5rem 0; border-bottom:1px solid rgba(255,255,255,0.04);">30+ Years Experience</div>
+          <div class="about-list-item" style="padding:0.5rem 0; border-bottom:1px solid rgba(255,255,255,0.04);">Every Trade Covered</div>
+          <div class="about-list-item" style="padding:0.5rem 0; border-bottom:1px solid rgba(255,255,255,0.04);">Fully Insured — All Works</div>
+          <div class="about-list-item" style="padding:0.5rem 0; border-bottom:1px solid rgba(255,255,255,0.04);">Licensed Drone Pilot</div>
+          <div class="about-list-item" style="padding:0.5rem 0; border-bottom:1px solid rgba(255,255,255,0.04);">Free No-Obligation Quotes</div>
+          <div class="about-list-item" style="padding:0.5rem 0; border-bottom:1px solid rgba(255,255,255,0.04);">5★ Google Rated</div>
+          <div class="about-list-item" style="padding:0.5rem 0;">North West Coverage</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container" style="position:relative;">
+    <h2>No Need To Look Round —<br>We Got You Covered</h2>
+    <p>One call covers every trade. Free quotes. Fully insured. 30+ years experience.</p>
+    <a href="tel:+447870720918" class="btn-dark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      Call 07870 720918
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a href="#" class="nav-logo" style="margin-bottom:1rem; display:inline-flex;">
+          <svg class="logo-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 20L22 6L38 20V38H28V28H16V38H6V20Z" fill="#1C2B3A" stroke="#F59E0B" stroke-width="1.5"/>
+            <path d="M22 6L38 20" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6 20L22 6" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+            <rect x="17" y="12" width="10" height="8" rx="0.5" fill="#F59E0B" opacity="0.8"/>
+            <line x1="22" y1="12" x2="22" y2="20" stroke="#1C2B3A" stroke-width="1"/>
+            <line x1="17" y1="16" x2="27" y2="16" stroke="#1C2B3A" stroke-width="1"/>
+            <rect x="28" y="8" width="4" height="8" fill="#F59E0B"/>
+            <line x1="4" y1="38" x2="40" y2="38" stroke="#F59E0B" stroke-width="1.5" opacity="0.5"/>
+          </svg>
+          <div class="logo-text">
+            <span class="logo-text-top">Lee Edward's</span>
+            <span class="logo-text-main">Total<span>Build</span>Care</span>
+          </div>
+        </a>
+        <p class="footer-brand-desc">Building maintenance on properties across the North West. Every trade. One number. 30+ years experience. Fully insured, free quotes.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Roofing</a></li>
+          <li><a href="#services">Building Maintenance</a></li>
+          <li><a href="#services">Brickwork</a></li>
+          <li><a href="#services">Plumbing & Electrical</a></li>
+          <li><a href="#services">Drain Jetting</a></li>
+          <li><a href="#drone">Drone Inspections</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:+447870720918">07870 720918</a></li>
+          <li><a href="mailto:leeedwardsbuilder@hotmail.co.uk">Email Lee</a></li>
+          <li><a href="https://www.facebook.com/Totalbuilcare/" target="_blank">Facebook</a></li>
+          <li><a href="#quote">Free Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Lee Edward's Total Build Care. All rights reserved.</span>
+      <span>Preston · Lancashire · North West</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// WhatsApp quote
+function sendWhatsApp() {
+  const name = document.querySelector('.form-input').value.trim();
+  const service = document.getElementById('service-select').value;
+  const details = document.querySelector('.form-textarea').value.trim();
+  if (!name || !service) { alert('Please enter your name and select a service.'); return; }
+  let msg = `Hi Lee! I'd like a free quote from Total Build Care.\n\n*Name:* ${name}\n*Service:* ${service}`;
+  if (details) msg += `\n*Details:* ${details}`;
+  msg += `\n\nPlease let me know your availability. Thanks!`;
+  window.open(`https://wa.me/447870720918?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+<!-- CHAT WIDGET -->
+<style>
+#tbc-btn{position:fixed;bottom:24px;right:24px;width:60px;height:60px;border-radius:50%;background:#F59E0B;border:none;cursor:pointer;z-index:99999;box-shadow:0 4px 24px rgba(245,158,11,0.5);display:flex;align-items:center;justify-content:center;transition:transform 0.2s,background 0.2s;}
+#tbc-btn:hover{background:#EA580C;transform:scale(1.08);}
+#tbc-badge{position:absolute;top:-3px;right:-3px;width:18px;height:18px;border-radius:50%;background:#EF4444;border:2px solid #0B1220;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+#tbc-panel{position:fixed;bottom:96px;right:24px;width:360px;height:560px;background:#111827;border:1px solid rgba(245,158,11,0.25);border-top:3px solid #F59E0B;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,0.7);z-index:99998;display:none;flex-direction:column;font-family:Barlow,sans-serif;overflow:hidden;}
+#tbc-head{background:#0B1220;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(245,158,11,0.15);flex-shrink:0;}
+#tbc-head-left{display:flex;align-items:center;gap:10px;}
+#tbc-av{width:34px;height:34px;background:#F59E0B;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-size:11px;font-weight:700;color:#0B1220;}
+#tbc-name{font-family:Oswald,sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:#F8FAFC;letter-spacing:0.04em;}
+#tbc-name span{color:#F59E0B;}
+#tbc-sub{font-size:10px;color:#94A3B8;letter-spacing:0.1em;text-transform:uppercase;}
+#tbc-online{display:flex;align-items:center;gap:5px;font-size:10px;color:#10B981;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;}
+#tbc-dot{width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 6px #10B981;}
+#tbc-close{background:none;border:none;cursor:pointer;color:#94A3B8;font-size:20px;line-height:1;padding:2px 4px;}
+#tbc-close:hover{color:#F59E0B;}
+#tbc-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;}
+#tbc-msgs::-webkit-scrollbar{width:3px;}
+#tbc-msgs::-webkit-scrollbar-thumb{background:#2A3F55;}
+.tm{display:flex;gap:8px;max-width:88%;animation:tmIn 0.2s ease;}
+@keyframes tmIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.tm.bot{align-self:flex-start;}
+.tm.usr{align-self:flex-end;flex-direction:row-reverse;}
+.tm-av{width:26px;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;margin-top:2px;}
+.tm.bot .tm-av{background:#F59E0B;color:#0B1220;font-family:Oswald,sans-serif;}
+.tm.usr .tm-av{background:#2A3F55;color:#F8FAFC;}
+.tm-bub{padding:10px 12px;font-size:13px;font-weight:300;line-height:1.6;color:#CBD5E1;}
+.tm.bot .tm-bub{background:#1C2B3A;border-left:2px solid #F59E0B;border-radius:0 6px 6px 0;}
+.tm.usr .tm-bub{background:#F59E0B;color:#0B1220;font-weight:400;border-radius:6px 0 0 6px;}
+.tm-time{font-size:10px;color:#475569;margin-top:3px;}
+.tm.usr .tm-time{text-align:right;}
+.tdots{display:flex;gap:4px;align-items:center;padding:4px 0;}
+.tdots span{width:6px;height:6px;border-radius:50%;background:#F59E0B;opacity:0.4;animation:td 1.2s ease infinite;}
+.tdots span:nth-child(2){animation-delay:.2s;}
+.tdots span:nth-child(3){animation-delay:.4s;}
+@keyframes td{0%,80%,100%{transform:translateY(0);opacity:0.4;}40%{transform:translateY(-5px);opacity:1;}}
+#tbc-qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid rgba(255,255,255,0.05);flex-shrink:0;}
+.tqr{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#F59E0B;border:1px solid rgba(245,158,11,0.3);background:rgba(245,158,11,0.06);padding:4px 10px;cursor:pointer;border-radius:3px;transition:all 0.15s;white-space:nowrap;}
+.tqr:hover{background:rgba(245,158,11,0.18);border-color:#F59E0B;}
+#tbc-inp-row{background:#0B1220;border-top:1px solid rgba(245,158,11,0.12);padding:10px 12px;display:flex;gap:8px;align-items:center;flex-shrink:0;}
+#tbc-inp{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#F8FAFC;font-family:Barlow,sans-serif;font-size:13px;padding:8px 12px;outline:none;border-radius:4px;transition:border-color 0.2s;}
+#tbc-inp:focus{border-color:#F59E0B;}
+#tbc-inp::placeholder{color:rgba(255,255,255,0.2);}
+#tbc-go{width:36px;height:36px;background:#F59E0B;border:none;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;flex-shrink:0;}
+#tbc-go:hover{background:#EA580C;}
+#tbc-go:disabled{background:#2A3F55;cursor:not-allowed;}
+#tbc-foot{text-align:center;padding:4px;font-size:10px;color:rgba(255,255,255,0.15);letter-spacing:0.08em;flex-shrink:0;}
+@media(max-width:480px){#tbc-panel{width:calc(100vw - 16px);right:8px;bottom:88px;}}
+</style>
+
+<!-- BUTTON -->
+<button id="tbc-btn" onclick="tbcOpen()">
+  <div id="tbc-badge">1</div>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#0B1220"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+</button>
+
+<!-- PANEL -->
+<div id="tbc-panel">
+  <div id="tbc-head">
+    <div id="tbc-head-left">
+      <div id="tbc-av">TBC</div>
+      <div>
+        <div id="tbc-name">Total<span>Build</span>Care</div>
+        <div id="tbc-sub">AI Assistant</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div id="tbc-online"><div id="tbc-dot"></div>Online</div>
+      <button id="tbc-close" onclick="tbcClose()">✕</button>
+    </div>
+  </div>
+  <div id="tbc-msgs"></div>
+  <div id="tbc-qr">
+    <button class="tqr" onclick="tbcMenu('roofing')">🏠 Roofing</button>
+    <button class="tqr" onclick="tbcMenu('plumbing')">🔧 Plumbing</button>
+    <button class="tqr" onclick="tbcMenu('electrical')">⚡ Electrical</button>
+    <button class="tqr" onclick="tbcMenu('drainage')">💧 Drainage</button>
+    <button class="tqr" onclick="tbcMenu('building')">🧱 Building</button>
+    <button class="tqr" onclick="tbcMenu('drone')">🚁 Drone</button>
+    <button class="tqr" onclick="tqs('I want to book a free quote')">📋 Book</button>
+  </div>
+  <div id="tbc-inp-row">
+    <input id="tbc-inp" type="text" placeholder="Ask anything...">
+    <button id="tbc-go" onclick="tbcSend()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#0B1220"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+  <div id="tbc-foot">Powered by AI · Total Build Care</div>
+</div>
+
+<script>
+var tbcIsOpen=false, tbcBusy=false, tbcGreeted=false, tbcLStep=null, tbcLData={}, tbcMsgs=[];
+
+var SYS=`You are the AI assistant for Lee Edward's Total Build Care — a building and property maintenance company in Preston, Lancashire covering the North West. Persona: smart, warm, straight-talking tradesperson. Give FULL answers, never just say "call us". NEVER give a generic services list when someone says yes/ok — read context and respond accordingly. Collect leads conversationally (name → phone → job). Keep replies to 2-4 sentences. Business: 30+ years exp, 5.0 Google, fully insured, CAA drone licensed. Services: Roofing, Brickwork, Plumbing, Electrical, Drain Jetting, Surface Cleaning, Drone Inspections, Building Maintenance. Hours: Mon-Fri 8am-6pm, Sat-Sun 10am-4pm. Coverage: Full North West. All quotes FREE.`;
+
+function tbcTime(){return new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+
+function tbcAdd(role,text){
+  var w=document.getElementById('tbc-msgs');
+  var d=document.createElement('div');
+  d.className='tm '+role;
+  d.innerHTML='<div class="tm-av">'+(role==='bot'?'TBC':'You')+'</div><div><div class="tm-bub">'+text+'</div><div class="tm-time">'+tbcTime()+'</div></div>';
+  w.appendChild(d);
+  w.scrollTop=w.scrollHeight;
+}
+
+function tbcTyping(show){
+  var existing=document.getElementById('tbc-typing');
+  if(show&&!existing){
+    var w=document.getElementById('tbc-msgs');
+    var d=document.createElement('div');
+    d.className='tm bot';d.id='tbc-typing';
+    d.innerHTML='<div class="tm-av">TBC</div><div><div class="tm-bub"><div class="tdots"><span></span><span></span><span></span></div></div></div>';
+    w.appendChild(d);w.scrollTop=w.scrollHeight;
+  } else if(!show&&existing){existing.remove();}
+}
+
+var LOCAL=[
+  [/^(hi+|hey+|hello+|hiya|alright|morning|afternoon|evening)\b/i, ["Hey! 👋 I'm the Total Build Care assistant — 30 years of building knowledge, here 24/7. What can I help with?","Hi there! Welcome. Roofing, drains, brickwork, drone surveys — what do you need?","Hello! 😊 Ask me anything about Total Build Care. What's the job?"]],
+  [/^(thanks|thank you|cheers|ta|brilliant|great|perfect|awesome|ace|sound)\b/i, ["No problem! 😊 Anything else?","Cheers! 👍 Fire away if you've got more questions.","Happy to help! Anything else you need?"]],
+  [/^(bye|goodbye|see ya|take care|cya|later|all good)\b/i, ["Take care! 👋 Come back anytime.","Bye! ✌️ Every trade, free quotes, fully insured.","Cheers! 😊 Pop back if you need anything."]],
+  [/(how are you|you alright|you ok)/i, ["All good! 😄 Ready to help. What do you need?","Doing great — what can I do for you?"]],
+  [/are you (a |an )?(bot|ai|human|robot)/i, ["I'm an AI assistant — but one that actually knows building work! 😄 What do you need to know?"]]
+];
+
+function tbcLocal(t){
+  for(var i=0;i<LOCAL.length;i++){
+    if(LOCAL[i][0].test(t.trim())){
+      var r=LOCAL[i][1];return r[Math.floor(Math.random()*r.length)];
+    }
+  }return null;
+}
+
+function tbcFallback(text){
+  var t=text.toLowerCase();
+  var last=tbcMsgs.filter(function(m){return m.role==='assistant';}).slice(-1)[0];
+  var lb=(last&&last.content)?last.content.toLowerCase():'';
+
+  if(/^(yes|yeah|yep|sure|ok|okay|please|go ahead|book it|do it|let'?s go|sounds good)$/i.test(text.trim())){
+    tbcLStep='name';
+    if(lb.includes('drone')){tbcLData={interest:'drone survey'};return"Perfect! Let's get that drone survey booked. What's your name?";}
+    if(lb.includes('roof')){tbcLData={interest:'roofing'};return"Great — let's sort that roofing quote. What's your name?";}
+    if(lb.includes('drain')||lb.includes('jett')){tbcLData={interest:'drain jetting'};return"No problem — let's get Lee out. What's your name?";}
+    if(lb.includes('boiler')){tbcLData={interest:'boiler'};return"Let's get that sorted. What's your name?";}
+    tbcLData={interest:'enquiry'};return"Brilliant! Let's get your details to Lee. What's your name?";
+  }
+  if(/(book|quote|enquire|get in touch)/i.test(t)){tbcLStep='name';tbcLData={};return"Easy — let's sort it now. What's your name?";}
+  if(t.includes('boiler')){
+    if(/(broken|not working|no heat|no hot water|fix|repair|fault)/i.test(t)){tbcLStep='name';tbcLData={interest:'boiler repair'};return"A broken boiler is no fun — especially with no heat or hot water. Lee's team handles repairs and replacements across the North West. Let's get someone out — what's your name?";}
+    if(/(replace|new|install)/i.test(t)){tbcLStep='name';tbcLData={interest:'boiler replacement'};return"A new boiler pays for itself in efficiency savings fast. Lee's team advises on the right system and handles full installation. What's your name?";}
+    if(/(pressure|low)/i.test(t)){return"Low pressure is usually a small system leak, a faulty pressure relief valve, or just needs repressurisng. If it keeps dropping after topping up, there's a leak that needs tracing. Want Lee's team to take a look?";}
+    return"Lee's team covers all boiler work — repairs, replacements, servicing, fault diagnosis. What's going on with yours specifically?";
+  }
+  if(t.includes('roof')||t.includes('tile')||t.includes('slate')){
+    if(/(leak|leaking|water|damp)/i.test(t)){tbcLStep='name';tbcLData={interest:'roof leak'};return"A leaking roof needs sorting fast — water ingress causes serious damage quickly. Lee's team finds the source and fixes it properly. What's your name?";}
+    if(/(storm|wind|blown|damage)/i.test(t)){tbcLStep='name';tbcLData={interest:'storm damage'};return"Storm damage is urgent — missing tiles left unattended let water in fast. Lee's team can make it weathertight as an emergency. What's your name?";}
+    if(/(flat)/i.test(t)){return"Flat roofs — felt, EPDM rubber, or fibreglass (GRP). EPDM and fibreglass last significantly longer than felt. Want a free quote?";}
+    return"Roofing is one of Lee's core services — tile/slate repairs, full re-roofs, flat roofs, guttering, fascias and more. What specifically do you need?";
+  }
+  if(t.includes('drain')||t.includes('block')||t.includes('jett')){
+    if(/(blocked|blockage|clogged)/i.test(t)){tbcLStep='name';tbcLData={interest:'drain clearance'};return"High-pressure jetting clears it properly — the whole pipe, not just a hole through it. Grease, roots, scale, whatever. Want to get Lee's team out? What's your name?";}
+    return"Drain jetting is one of Total Build Care's specialist services — high-pressure water clears any blockage. Also CCTV surveys, chamber clean-outs, ducting jetting. What's the situation?";
+  }
+  if(t.includes('drone')||t.includes('survey')||t.includes('inspect')){
+    return"Lee's a CAA-licensed, fully insured drone pilot — proper commercial service. Roof surveys, chimney inspections, high-rise assessments, HD video and photo report every time. No scaffolding needed. Want one booked?";
+  }
+  if(t.includes('plumb')||t.includes('leak')||t.includes('pipe')||t.includes('bathroom')){
+    if(/(bathroom|shower|toilet)/i.test(t)){return"Full bathroom fits — plumbing, tiling, finishing. Lee's team does the whole job so you're not coordinating multiple tradespeople. What are you planning?";}
+    if(/(leak|burst)/i.test(t)){tbcLStep='name';tbcLData={interest:'leak repair'};return"Leaks need sorting quickly before causing more damage. Lee's team traces and fixes pipe leaks fast. What's your name?";}
+    return"Full plumbing covered — leaks, bathrooms, boilers, radiators, outside taps, pipe work. What do you need?";
+  }
+  if(t.includes('electric')||t.includes('wiring')||t.includes('fuse')||t.includes('rewire')){
+    if(/(trip|tripping|fuse)/i.test(t)){return"Tripping breakers usually mean an overloaded circuit, faulty appliance, or wiring fault. Lee's electricians can trace the cause properly. Want someone to take a look?";}
+    if(/(ev|charger|electric car)/i.test(t)){tbcLStep='name';tbcLData={interest:'EV charger'};return"EV charger installs — Lee's team fits home charge points and advises on the best unit. Want a quote? What's your name?";}
+    return"Electrical fully covered — rewires, consumer units, circuits, sockets, lighting, EV chargers. All BS7671 certified. What do you need?";
+  }
+  if(t.includes('brick')||t.includes('point')||t.includes('mortar')||t.includes('wall')){
+    return"Brickwork is well within Lee's wheelhouse — repointing, new walls, chimney repairs, extensions, garden walls. Right mortar mix for the age of the building. What are you dealing with?";
+  }
+  if(t.includes('clean')||t.includes('driveway')||t.includes('patio')||t.includes('pressure wash')){
+    return"Professional surface cleaning with commercial-grade equipment — driveways, patios, block paving, decking. Can apply sealant after for lasting results. Want a quote?";
+  }
+  if(/(service|what.*do|what.*offer)/i.test(t)){
+    return"Total Build Care covers everything: roofing, brickwork, plumbing, electrical, drain jetting, surface cleaning, building maintenance, and specialist drone roof inspections. 30+ years, every trade, one number. What are you looking at?";
+  }
+  if(/(how much|cost|price|quote)/i.test(t)){
+    return"All quotes are free and no obligation. Rough guide: drain jetting ~£80-150, drone surveys ~£150-250. For roofing, electrical and building work Lee needs to see the job first. Want me to get your details to him?";
+  }
+  if(/(area|cover|where|location|north west|preston)/i.test(t)){
+    return"Based in Preston, covering the full North West — Lancashire, Merseyside, Greater Manchester, Cheshire. Preston, Blackpool, Blackburn, Manchester, Liverpool and everywhere between. Where are you?";
+  }
+  if(/(insur|experience|years|reliable|review)/i.test(t)){
+    return"Fully insured — public liability, employer's liability. Electrical BS7671 certified, drone ops CAA licensed. Lee's been in the trade 30+ years and holds a 5.0 Google rating. The work speaks for itself.";
+  }
+  if(/(hour|open|available|weekend)/i.test(t)){
+    return"Mon–Fri 8am–6pm, Sat–Sun 10am–4pm. For emergencies like burst pipes or storm damage, get in touch and explain the situation — Lee tries to respond same day.";
+  }
+  return["Good question — can you tell me a bit more about what you're dealing with? The more detail, the better I can help.","Let me help properly — what's the specific situation?","That's something Lee's team can almost certainly help with. What's the job?"][Math.floor(Math.random()*3)];
+}
+
+function tbcHandleLead(text){
+  if(tbcLStep==='name'){tbcLData.name=text;tbcLStep='phone';return"Nice to meet you, "+text.split(' ')[0]+"! 👋 What's the best number to reach you on?";}
+  if(tbcLStep==='phone'){tbcLData.phone=text;tbcLStep='job';return"And briefly — what's the job?";}
+  if(tbcLStep==='job'){
+    tbcLData.job=text;tbcLStep=null;
+    var msg="Hi Lee! New enquiry from your website AI assistant.\n\n*Name:* "+tbcLData.name+"\n*Phone:* "+tbcLData.phone+"\n*Job:* "+tbcLData.job+(tbcLData.interest?"\n*Interest:* "+tbcLData.interest:"");
+    setTimeout(function(){window.open("https://wa.me/447870720918?text="+encodeURIComponent(msg),"_blank");},500);
+    tbcLData={};
+    return"Done — your details are on their way to Lee right now. 👍 He'll be in touch shortly. Anything else?";
+  }
+  return null;
+}
+
+async function tbcCallAPI(text){
+  tbcMsgs.push({role:'user',content:text});
+  try{
+    var r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':'','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:600,system:SYS,messages:tbcMsgs})});
+    var d=await r.json();
+    var reply=d.content&&d.content[0]?d.content[0].text:tbcFallback(text);
+    tbcMsgs.push({role:'assistant',content:reply});
+    return reply;
+  }catch(e){
+    var reply=tbcFallback(text);
+    tbcMsgs.push({role:'assistant',content:reply});
+    return reply;
+  }
+}
+
+async function tbcSend(){
+  var inp=document.getElementById('tbc-inp');
+  var text=(inp.value||'').trim();
+  if(!text||tbcBusy)return;
+  inp.value='';tbcBusy=true;
+  document.getElementById('tbc-go').disabled=true;
+  tbcAdd('usr',text);
+  if(tbcLStep){
+    var lr=tbcHandleLead(text);
+    if(lr){tbcTyping(true);await new Promise(function(r){setTimeout(r,400);});tbcTyping(false);tbcAdd('bot',lr);tbcBusy=false;document.getElementById('tbc-go').disabled=false;inp.focus();return;}
+  }
+  var isLocal=!!tbcLocal(text);
+  tbcTyping(true);
+  await new Promise(function(r){setTimeout(r,isLocal?300:700+Math.floor(Math.random()*400));});
+  var reply=isLocal?tbcLocal(text):(await tbcCallAPI(text));
+  tbcTyping(false);
+  tbcAdd('bot',(reply||'').replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>'));
+  tbcBusy=false;document.getElementById('tbc-go').disabled=false;inp.focus();
+}
+
+// Send quick message
+function tqs(t){
+  if(!tbcIsOpen)tbcOpen();
+  var inp=document.getElementById('tbc-inp');
+  inp.value=t;
+  tbcSend();
+}
+
+// Sub-menu system
+var MENUS = {
+  roofing: {
+    label: '🏠 Roofing',
+    intro: "What type of roofing work do you need?",
+    options: [
+      {label:'Roof Repair', q:'I have a damaged roof that needs repairing'},
+      {label:'Leaking Roof', q:'My roof is leaking and water is coming in'},
+      {label:'Full Re-Roof', q:'I need a full roof replacement'},
+      {label:'Flat Roof', q:'I need work on a flat roof'},
+      {label:'Guttering', q:'I need help with guttering, fascias or soffits'},
+      {label:'Chimney', q:'I have a chimney that needs repointing or repairing'},
+      {label:'Storm Damage', q:'My roof has been damaged by a storm'},
+      {label:'Drone Survey', q:'I want a drone roof survey to check the condition'}
+    ]
+  },
+  plumbing: {
+    label: '🔧 Plumbing',
+    intro: "What plumbing work do you need?",
+    options: [
+      {label:'Boiler Repair', q:'My boiler is broken and not working'},
+      {label:'New Boiler', q:'I need a new boiler installed'},
+      {label:'Boiler Service', q:'I need my boiler serviced'},
+      {label:'Leak Repair', q:'I have a leak — pipe or ceiling'},
+      {label:'Bathroom Fit', q:'I need a new bathroom fitted'},
+      {label:'Radiator Issue', q:'My radiators are cold or not heating properly'},
+      {label:'Blocked Sink', q:'I have a blocked sink or drain inside'},
+      {label:'Outside Tap', q:'I need an outside tap installed'}
+    ]
+  },
+  electrical: {
+    label: '⚡ Electrical',
+    intro: "What electrical work do you need?",
+    options: [
+      {label:'Fault Finding', q:'I have an electrical fault — trips or no power'},
+      {label:'Full Rewire', q:'I need a full rewire of my property'},
+      {label:'Consumer Unit', q:'I need a consumer unit upgrade or fuse board replacement'},
+      {label:'New Sockets', q:'I need new sockets or lighting circuits installed'},
+      {label:'EV Charger', q:'I want an electric vehicle charger installed'},
+      {label:'Security Lighting', q:'I need security or outdoor lighting installed'},
+      {label:'Inspection Report', q:'I need an electrical inspection and condition report'}
+    ]
+  },
+  drainage: {
+    label: '💧 Drainage',
+    intro: "What drainage work do you need?",
+    options: [
+      {label:'Blocked Drain', q:'I have a blocked drain outside'},
+      {label:'Drain Jetting', q:'I need high pressure drain jetting'},
+      {label:'CCTV Survey', q:'I need a CCTV drain survey to find a problem'},
+      {label:'Drain Smell', q:'There is a sewage smell coming from my drains'},
+      {label:'Slow Draining', q:'My drains are slow to clear'},
+      {label:'Ducting Jetting', q:'I need ducting or industrial drain jetting'},
+      {label:'Chamber Cleanout', q:'I need a drain chamber cleaned out'}
+    ]
+  },
+  building: {
+    label: '🧱 Building',
+    intro: "What building work do you need?",
+    options: [
+      {label:'Brickwork', q:'I need brickwork or repointing done'},
+      {label:'Extension', q:'I want to build an extension'},
+      {label:'Driveway Clean', q:'I need my driveway or patio professionally cleaned'},
+      {label:'Surface Clean', q:'I need professional surface or patio cleaning'},
+      {label:'Property Maintenance', q:'I need general building maintenance on my property'},
+      {label:'Commercial Work', q:'I need building work done on a commercial property'},
+      {label:'Garden Wall', q:'I need a garden or boundary wall built or repaired'}
+    ]
+  },
+  drone: {
+    label: '🚁 Drone',
+    intro: "What do you need the drone service for?",
+    options: [
+      {label:'Roof Survey', q:'I want a drone roof survey — no scaffolding needed'},
+      {label:'Chimney Inspection', q:'I need a drone inspection of my chimney stack'},
+      {label:'High Rise', q:'I need a drone survey of a high rise or commercial building'},
+      {label:'Insurance Survey', q:'I need a drone survey for insurance purposes'},
+      {label:'Gutter Inspection', q:'I want a drone inspection of my guttering'},
+      {label:'Solar Panels', q:'I need a drone inspection of my solar panels'}
+    ]
+  }
+};
+
+function tbcMenu(type) {
+  if(!tbcIsOpen) tbcOpen();
+  var menu = MENUS[type];
+  if(!menu) return;
+  var w = document.getElementById('tbc-msgs');
+  var wrap = document.createElement('div');
+  wrap.className = 'tm bot';
+  var av = document.createElement('div');
+  av.className = 'tm-av'; av.textContent = 'TBC';
+  var inner = document.createElement('div');
+  var bub = document.createElement('div');
+  bub.className = 'tm-bub';
+  bub.innerHTML = menu.intro + '<br><br>';
+  menu.options.forEach(function(o){
+    var b = document.createElement('button');
+    b.textContent = o.label;
+    b.style.cssText = 'display:inline-block;margin:3px 4px 3px 0;padding:5px 10px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:#F59E0B;font-family:Barlow,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border-radius:3px;';
+    b.addEventListener('mouseover',function(){this.style.background='rgba(245,158,11,0.22)';});
+    b.addEventListener('mouseout',function(){this.style.background='rgba(245,158,11,0.1)';});
+    (function(q){b.addEventListener('click',function(){tqs(q);});})(o.q);
+    bub.appendChild(b);
+  });
+  var tm = document.createElement('div');
+  tm.className = 'tm-time'; tm.textContent = tbcTime();
+  inner.appendChild(bub); inner.appendChild(tm);
+  wrap.appendChild(av); wrap.appendChild(inner);
+  w.appendChild(wrap); w.scrollTop = w.scrollHeight;
+}
+
+function tbcOpen(){
+  tbcIsOpen=true;
+  var p=document.getElementById('tbc-panel');
+  var badge=document.getElementById('tbc-badge');
+  p.style.display='flex';
+  if(badge)badge.style.display='none';
+  if(!tbcGreeted){tbcGreeted=true;tbcGreet();}
+}
+
+function tbcClose(){
+  tbcIsOpen=false;
+  document.getElementById('tbc-panel').style.display='none';
+}
+
+function tbcGreet(){
+  setTimeout(function(){
+    tbcAdd('bot','👋 Hey! I\'m Lee\'s AI assistant — 30 years of building knowledge, here 24/7.<br><br>Roofing, drains, brickwork, plumbing, drone surveys... whatever the property needs. What can I help with?');
+  },300);
+  setTimeout(function(){
+    tbcAdd('bot','<em style="color:#64748B;font-size:12px;">💡 Tap a quick button or just type your question.</em>');
+  },1200);
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.target&&e.target.id==='tbc-inp'&&e.key==='Enter'){tbcSend();}
+});
+</script>
+
+</body>
+</html>
